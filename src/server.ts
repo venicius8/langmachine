@@ -1,22 +1,23 @@
-import http from "node:http";
+import fastify from "fastify";
 import prisma from "./lib/prisma.js";
 
-export default function startServer(port = 3000) {
-  const server = http.createServer((_req, res) => {
-    res.writeHead(200);
-    res.end("offline-ai-language-tutor");
-  });
+const app = fastify({ logger: true });
 
-  server.listen(port, "127.0.0.1");
+app.get("/", async () => {
+  return { message: "offline-ai-language-tutor" };
+});
+
+export default async function startServer(port = 3000, host = "127.0.0.1") {
+  await app.listen({ port, host });
 
   // Stop accepting new connections and close the DB pool cleanly
   const shutdown = async () => {
-    await new Promise<void>((resolve) => server.close(() => resolve()));
+    await new Promise<void>((resolve) => app.close(() => resolve()));
     await prisma.$disconnect();
   };
 
   process.once("SIGINT", () => void shutdown().finally(() => process.exit(0)));
   process.once("SIGTERM", () => void shutdown().finally(() => process.exit(0)));
 
-  return { server, shutdown };
+  return { app, shutdown };
 }

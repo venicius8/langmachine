@@ -38,11 +38,10 @@ describe("Integration: PostgreSQL + Local AI + Graceful Shutdown", () => {
   });
 
   it("closes the HTTP server cleanly during graceful shutdown", async () => {
-    const { server, shutdown } = startServer(0);
-    await once(server, "listening");
-    expect(server.listening).toBe(true);
+    const { app, shutdown } = await startServer(0);
+    expect(app.server.listening).toBe(true);
 
     await shutdown();
-    expect(server.listening).toBe(false);
+    expect(app.server.listening).toBe(false);
   });
 });
