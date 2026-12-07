@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll, beforeEach, afterAll } from "vitest";
 import { once } from "node:events";
 import { PrismaClient } from "@prisma/client";
 import { StudyRepository } from "../src/study.js";
-import { startServer } from "../src/index.js";
+import startServer from "../src/server.js";
 
 const prisma = new PrismaClient();
 
@@ -46,4 +46,3 @@ describe("Integration: PostgreSQL + Local AI + Graceful Shutdown", () => {
     expect(server.listening).toBe(false);
   });
 });
-
