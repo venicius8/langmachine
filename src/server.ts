@@ -1,11 +1,10 @@
 import fastify from "fastify";
 import prisma from "./lib/prisma.js";
+import indexRouter from "./routers/index.js";
 
 const app = fastify({ logger: true });
 
-app.get("/", async () => {
-  return { message: "offline-ai-language-tutor" };
-});
+app.register(indexRouter);
 
 export default async function startServer(port = 3000, host = "127.0.0.1") {
   await app.listen({ port, host });
