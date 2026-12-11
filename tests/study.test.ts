@@ -30,8 +30,8 @@ describe("Integration: PostgreSQL + Local AI + Graceful Shutdown", () => {
     const session = await study.startSession(user.id, "en");
     const reply = await study.chat(session.id, "Hello!");
 
-    expect(reply.role).toBe("assistant");
-    expect(reply.text).toContain("Hello!");
+    expect(reply.assistantMessage.role).toBe("assistant");
+    expect(reply.assistantMessage.text).toContain("Hello!");
 
     await prisma.user.delete({ where: { id: user.id } });
     expect(await prisma.message.count()).toBe(0);
