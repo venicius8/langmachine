@@ -1,5 +1,4 @@
 import { describe, it, expect, beforeAll, beforeEach, afterAll } from "vitest";
-import { once } from "node:events";
 import { PrismaClient } from "@prisma/client";
 import { StudyRepository } from "../src/study.js";
 import startServer from "../src/server.js";
@@ -41,7 +40,11 @@ describe("Integration: PostgreSQL + Local AI + Graceful Shutdown", () => {
     const { app, shutdown } = await startServer(0);
     expect(app.server.listening).toBe(true);
 
-    await shutdown();
+    const firstShutdown = shutdown();
+    const secondShutdown = shutdown();
+
+    expect(secondShutdown).toBe(firstShutdown);
+    await Promise.all([firstShutdown, secondShutdown]);
     expect(app.server.listening).toBe(false);
   });
 });
